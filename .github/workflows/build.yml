@@ -1,23 +1,28 @@
 name: Build Mod
 
-on: [push, workflow_dispatch]
+on:
+  push:
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Set up JDK 21
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           java-version: '21'
           distribution: 'temurin'
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew || true
-      - name: Build with Gradle
+
+      - name: Download Gradle and Build
         run: |
-          gradle wrapper
-          ./gradlew build
+          wget -q https://services.gradle.org/distributions/gradle-8.10.2-bin.zip
+          unzip -q gradle-8.10.2-bin.zip
+          ./gradle-8.10.2/bin/gradle build --stacktrace
+
       - name: Upload Mod Jar
         uses: actions/upload-artifact@v4
         with:
