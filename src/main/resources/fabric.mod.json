@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "macelegit",
+  "version": "1.0.0",
+  "name": "Mace Legit",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.mace.MaceMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "*"
+  }
+}
